@@ -3,11 +3,7 @@
 import os
 from flask import Flask, render_template, request
 from google import genai
-from dotenv import load_dotenv
 from markupsafe import Markup  # Used to safely render Markdown content as HTML
-
-# Load environment variables from .env file
-load_dotenv()
 
 # --- Initialization ---
 app = Flask(__name__)
