@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Content Generator (Gemini API)</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.6; background-color: #f4f4f9; }
+        h1 { color: #333; border-bottom: 2px solid #ddd; padding-bottom: 10px; }
+        form { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input[type="text"], select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background-color: #4CAF50; color: white; padding: 12px 20px; border: none; border-radius: 4px; cursor: pointer; margin-top: 20px; font-size: 16px; }
+        button:hover { background-color: #45a049; }
+        .result-box { margin-top: 30px; padding: 20px; border: 1px solid #4CAF50; border-radius: 5px; background-color: #e8f5e9; white-space: pre-wrap; }
+        .error { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>✍️ AI Content Generator</h1>
+    <p>Use the Gemini API to quickly generate blog outlines or social media posts.</p>
+
+    <form method="POST" action="/">
+        <label for="content_type">Content Type:</label>
+        <select id="content_type" name="content_type" required>
+            <option value="blog_outline">Blog Outline</option>
+            <option value="social_post">Social Media Post</option>
+        </select>
+
+        <label for="topic">Topic / Product Description:</label>
+        <input type="text" id="topic" name="topic" placeholder="e.g., 'Benefits of using a virtual environment in Python'" required>
+
+        <label for="platform">Social Platform (For Social Post):</label>
+        <select id="platform" name="platform">
+            <option value="Twitter">Twitter</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="Instagram">Instagram (Caption)</option>
+        </select>
+        
+        <label for="tone">Tone (For Social Post):</label>
+        <select id="tone" name="tone">
+            <option value="Professional">Professional</option>
+            <option value="Casual">Casual</option>
+            <option value="Humorous">Humorous</option>
+        </select>
+        
+        <button type="submit">Generate Content with Gemini</button>
+    </form>
+
+    {% if generated_text %}
+        <h2>✨ Generated Content:</h2>
+        <div class="result-box">
+            {{ generated_text|safe }}
+        </div>
+    {% endif %}
+
+</body>
+</html>
